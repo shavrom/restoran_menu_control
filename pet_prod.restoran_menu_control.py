@@ -7,7 +7,7 @@ menu = {
 }
 
 def add_dish():
-        dish_name = input("Please enter your dish name: ")
+        dish_name = input("Please enter your dish name: ").lower().strip()
         if dish_name not in menu:
             menu[dish_name] = []
             print("dish added")
@@ -36,7 +36,7 @@ def remove_dish():
 def remove_ingredient_from_dish():
     dish_name = input("Enter dish name: ").lower()
     if dish_name in menu:
-        ingredient = input("Enter ingredient to remove: ").lower()
+        ingredient = input("Enter ingredient to remove: ").lower().strip()
         if ingredient in menu[dish_name]:
             menu[dish_name].remove(ingredient)
             print("Ingredient removed.")
